@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocca Imperiale — Guida ai Locali del Territorio</title>
+<meta name="description" content="La guida completa ai locali di Rocca Imperiale (CS): ristoranti, pizzerie, bar, lidi, agriturismi. A cura dell'Associazione AD MAIORA ETS APS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-dark:#8B6914;--deep:#0F1A14;--deep2:#1A2B20;--cream:#F5EFE0;--cream2:#EDE4CC;--text:#2C1810;--textm:#5C4A35;--textl:#8B7355;--sea:#1E6B8C;--borgo-c:#7A3D20;--marina-c:#1A5C7A}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--deep);padding:2rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,168,76,.18),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(30,107,140,.15),transparent 50%),linear-gradient(160deg,#0F1A14,#1A2B20 50%,#0D1810);pointer-events:none}
+.hero-tx{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L30 0 L60 30 L30 60 Z' fill='none' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3C/svg%3E");background-size:60px 60px;pointer-events:none}
+.hero-c{position:relative;z-index:1;animation:hR 1.2s ease forwards;opacity:0;transform:translateY(30px)}
+@keyframes hR{to{opacity:1;transform:none}}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:.45rem 1.3rem;margin-bottom:1.2rem;border-radius:2px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,5.5rem);color:var(--cream);line-height:1.05}
+.hero h1 em{display:block;color:var(--gold);font-style:italic;font-size:.55em;margin-bottom:.1rem}
+.hero-assoc{font-size:.72rem;color:rgba(201,168,76,.6);letter-spacing:.1em;text-transform:uppercase;margin-top:.25rem}
+.divider{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.3rem auto}
+.hero-sub{color:rgba(245,239,224,.6);font-size:clamp(.9rem,2vw,1.2rem);max-width:500px;line-height:1.6}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap}
+.hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold)}
+.hero-stat span{font-size:.68rem;color:rgba(245,239,224,.45);text-transform:uppercase;letter-spacing:.1em}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(15,26,20,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.2);padding:0 1.5rem}
+.nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;height:54px;gap:1rem}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);flex-shrink:0}
+.nav-logo span{color:var(--cream);font-style:italic}
+.sw{flex:1;max-width:340px;position:relative}
+.sw input{width:100%;background:rgba(245,239,224,.07);border:1px solid rgba(201,168,76,.2);color:var(--cream);font-size:.83rem;padding:.5rem 1rem .5rem 2.2rem;border-radius:4px;outline:none;font-family:'DM Sans',sans-serif}
+.sw input::placeholder{color:rgba(245,239,224,.3)}
+.sw input:focus{border-color:var(--gold)}
+.sw-ico{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);opacity:.35}
+
+/* FILTERS */
+.fbar{background:var(--deep2);border-bottom:1px solid rgba(201,168,76,.1);padding:.75rem 1.5rem;overflow-x:auto;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar-in{max-width:1280px;margin:0 auto;display:flex;gap:.5rem;align-items:center}
+.flbl{font-size:.68rem;color:rgba(245,239,224,.35);text-transform:uppercase;letter-spacing:.1em;margin-right:.3rem;white-space:nowrap;flex-shrink:0}
+.fbtn{background:rgba(245,239,224,.05);border:1px solid rgba(245,239,224,.1);color:rgba(245,239,224,.55);font-family:'DM Sans',sans-serif;font-size:.75rem;padding:.35rem .85rem;border-radius:50px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+.fbtn:hover{border-color:var(--gold);color:var(--gold)}
+.fbtn.active{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:500}
+
+/* MAIN */
+.wrap{max-width:1280px;margin:0 auto;padding:2.5rem 1.5rem 2rem}
+
+/* ZONA */
+.zona{margin-bottom:3.5rem}
+.zona-hdr{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:2px solid}
+.borgo .zona-hdr{border-color:var(--borgo-c)}
+.marina .zona-hdr{border-color:var(--marina-c)}
+.zona-icon{font-size:1.8rem;flex-shrink:0}
+.zona-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,1.9rem)}
+.borgo .zona-title{color:var(--borgo-c)}
+.marina .zona-title{color:var(--marina-c)}
+.zona-desc{font-size:.8rem;color:var(--textl);margin-top:.2rem}
+.zona-count{margin-left:auto;font-size:.72rem;color:rgba(44,24,16,.45);background:rgba(44,24,16,.06);padding:.25rem .7rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.3rem}
+
+/* CARD */
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer;border:1px solid rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s;animation:cI .35s ease both;display:flex;flex-direction:column}
+@keyframes cI{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.ch{position:relative;height:140px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.cho{position:absolute;inset:0;opacity:.8}
+/* Logo custom */
+.ch-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.ch-logo img{max-width:70%;max-height:70%;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.ch-emoji{position:relative;z-index:1;font-size:3.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.cbadge{position:absolute;top:.65rem;left:.65rem;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border-radius:50px;padding:.22rem .65rem;font-size:.68rem;font-weight:500;z-index:3}
+.crating{position:absolute;top:.65rem;right:.65rem;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border-radius:50px;padding:.22rem .65rem;font-size:.72rem;font-weight:600;color:var(--gold-dark);z-index:3}
+.cb{padding:1rem 1.1rem 1.2rem;flex:1;display:flex;flex-direction:column}
+.cn{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:.3rem;line-height:1.25}
+.ca{font-size:.75rem;color:var(--textl);margin-bottom:.5rem}
+.cph{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--sea);text-decoration:none;margin-bottom:.6rem}
+.cph:hover{color:#2E9BB5}
+.ctag{background:var(--cream2);color:var(--textm);font-size:.68rem;padding:.18rem .55rem;border-radius:3px;display:inline-block;margin-right:.3rem;margin-bottom:.3rem}
+.crc{font-size:.7rem;color:var(--textl);margin-bottom:.75rem}
+.cacts{display:flex;gap:.5rem;margin-top:auto}
+.btnm{flex:1;display:flex;align-items:center;justify-content:center;gap:.35rem;background:var(--deep);color:#fff;font-size:.75rem;font-weight:500;padding:.5rem .7rem;border-radius:5px;text-decoration:none;transition:background .15s}
+.btnm:hover{background:var(--deep2)}
+.btnd{background:var(--cream);color:var(--textm);border:1px solid var(--cream2);font-size:.75rem;padding:.5rem .8rem;border-radius:5px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btnd:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.price{color:var(--gold);font-size:.82rem}
+.price .dim{color:var(--cream2)}
+.no-res{grid-column:1/-1;text-align:center;padding:3rem;color:var(--textl);font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem}
+
+/* MAP */
+.map-section{background:var(--deep);padding:2.5rem 1.5rem;border-top:1px solid rgba(201,168,76,.12)}
+.map-inner{max-width:1280px;margin:0 auto}
+.map-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2rem);color:var(--cream);margin-bottom:.3rem}
+.map-title em{color:var(--gold);font-style:italic}
+.map-sub{color:rgba(245,239,224,.45);font-size:.82rem;margin-bottom:1rem}
+.map-pins{overflow-x:auto;scrollbar-width:none;margin-bottom:0}
+.map-pins::-webkit-scrollbar{display:none}
+.map-pins-inner{display:flex;gap:.4rem;padding:.5rem .8rem;background:rgba(245,239,224,.04);border:1px solid rgba(201,168,76,.15);border-radius:8px 8px 0 0;flex-wrap:nowrap}
+.map-pin{display:inline-flex;align-items:center;gap:.3rem;background:rgba(245,239,224,.07);border:1px solid rgba(245,239,224,.12);color:rgba(245,239,224,.65);font-size:.7rem;padding:.3rem .65rem;border-radius:50px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:all .15s}
+.map-pin:hover{background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.35);color:var(--gold)}
+.map-pin-all{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:600}
+.map-embed{border-radius:0 0 8px 8px;overflow:hidden}
+.map-embed iframe{width:100%;height:420px;display:block;border:none}
+
+/* MODAL */
+.mov{position:fixed;inset:0;z-index:200;background:rgba(10,18,12,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.mov.open{opacity:1;pointer-events:all}
+.mo{background:#fff;border-radius:12px;max-width:600px;width:100%;max-height:90svh;overflow-y:auto;transform:scale(.95);transition:transform .25s;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.mov.open .mo{transform:none}
+.moh{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.mohov{position:absolute;inset:0;opacity:.7}
+.moh-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.moh-logo img{max-width:55%;max-height:55%;object-fit:contain;filter:drop-shadow(0 2px 12px rgba(0,0,0,.5))}
+.moc{position:absolute;top:.85rem;right:.85rem;background:rgba(255,255,255,.9);border:none;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;z-index:4}
+.mob{padding:1.3rem 1.6rem 1.8rem}
+.mocat{font-size:.68rem;text-transform:uppercase;letter-spacing:.13em;color:var(--textl);margin-bottom:.35rem}
+.moname{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:.7rem;line-height:1.15}
+.modiv{height:1px;background:var(--cream2);margin:.7rem 0}
+.molbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--textl);display:block;margin-bottom:.1rem}
+.moval{font-size:.92rem;color:var(--text);margin-bottom:.6rem;line-height:1.5}
+.moval a{color:var(--sea);text-decoration:none}
+.mora{display:flex;justify-content:space-between;padding:.28rem .45rem;border-radius:3px}
+.mora:nth-child(odd){background:var(--cream)}
+.mora-d{font-weight:500;font-size:.82rem}
+.mora-t{font-size:.82rem;color:var(--textm)}
+.morev{background:var(--cream);border-radius:5px;padding:.7rem .9rem;margin-bottom:.5rem;font-size:.88rem;color:var(--textm);font-style:italic;border-left:3px solid var(--gold);line-height:1.55}
+.mocta{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.btnp{flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--deep);color:#fff;font-weight:500;font-size:.85rem;padding:.7rem 1rem;border-radius:6px;text-decoration:none;transition:background .15s;font-family:'DM Sans',sans-serif}
+.btnp:hover{background:var(--deep2)}
+.btns{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--textm);border:1px solid var(--cream2);font-size:.85rem;padding:.7rem 1rem;border-radius:6px;text-decoration:none;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btns:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.stars{color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--deep);color:rgba(245,239,224,.45);text-align:center;padding:2rem 1.5rem;font-size:.78rem;border-top:1px solid rgba(201,168,76,.12)}
+.fl{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:.25rem}
+.fa{font-size:.72rem;color:rgba(201,168,76,.65);letter-spacing:.08em;margin-bottom:.5rem}
+footer a{color:var(--gold);text-decoration:none}
+.flinks{margin-top:.8rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+
+@media(max-width:600px){.hero-stats{gap:1.3rem}.grid{grid-template-columns:1fr}.zona-count{display:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-tx"></div>
+  <div class="hero-c">
+    <div class="hero-badge">⚜ Guida Turistica del Territorio ⚜</div>
+    <h1>Rocca Imperiale<em>&amp; Zona Costiera</em></h1>
+    <div class="hero-assoc">A cura dell'Associazione AD MAIORA ETS APS</div>
+    <div class="divider"></div>
+    <p class="hero-sub">Ristoranti, pizzerie, lidi, agriturismi e locali tra il borgo medievale e lo Jonio</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="stat-borgo">—</strong><span>Nel Borgo</span></div>
+      <div class="hero-stat"><strong id="stat-marina">—</strong><span>Alla Marina</span></div>
+      <div class="hero-stat"><strong>4.6★</strong><span>Media Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <div class="nav-logo">Rocca <span>Imperiale</span></div>
+    <div class="sw">
+      <span class="sw-ico">🔍</span>
+      <input type="text" id="search-input" placeholder="Cerca un locale…">
+    </div>
+  </div>
+</nav>
+
+<!-- FILTERS -->
+<div class="fbar">
+  <div class="fbar-in">
+    <span class="flbl">Filtra:</span>
+    <button class="fbtn active" data-cat="">🏛 Tutti</button>
+    <button class="fbtn" data-cat="ristorante">🍽 Ristoranti</button>
+    <button class="fbtn" data-cat="pizzeria">🍕 Pizzerie</button>
+    <button class="fbtn" data-cat="bar">☕ Bar</button>
+    <button class="fbtn" data-cat="pub">🍺 Pub</button>
+    <button class="fbtn" data-cat="lido">🍽 Stabilimenti</button>
+    <button class="fbtn" data-cat="agriturismo">🌿 Agriturismi</button>
+    <button class="fbtn" data-cat="pasticceria">🍦 Gelaterie</button>
+  </div>
+</div>
+
+<!-- LOCALI -->
+<div class="wrap">
+  <!-- BORGO -->
+  <div class="zona borgo" id="zona-borgo">
+    <div class="zona-hdr">
+      <span class="zona-icon">🏰</span>
+      <div>
+        <div class="zona-title">Centro Storico &amp; Borgo</div>
+        <div class="zona-desc">Locali nel cuore medievale di Rocca Imperiale, tra il castello e le vie del centro</div>
+      </div>
+      <span class="zona-count" id="cnt-borgo">— locali</span>
+    </div>
+    <div class="grid" id="grid-borgo"></div>
+  </div>
+
+  <!-- MARINA -->
+  <div class="zona marina" id="zona-marina">
+    <div class="zona-hdr">
+      <span class="zona-icon">⛵</span>
+      <div>
+        <div class="zona-title">Marina &amp; Zona Costiera</div>
+        <div class="zona-desc">Ristoranti, lidi e locali lungo la costa dello Jonio</div>
+      </div>
+      <span class="zona-count" id="cnt-marina">— locali</span>
+    </div>
+    <div class="grid" id="grid-marina"></div>
+  </div>
+</div>
+
+<!-- MAPPA (in fondo) -->
+<section class="map-section">
+  <div class="map-inner">
+    <h2 class="map-title">Tutti i locali <em>sulla mappa</em></h2>
+    <p class="map-sub">Clicca su un segnaposto per aprire direttamente Google Maps</p>
+    <div class="map-pins"><div class="map-pins-inner" id="map-pins-bar">
+      <a href="https://www.google.com/maps/search/ristoranti+locali/@40.09,16.595,13z" target="_blank" rel="noopener" class="map-pin map-pin-all">🗺 Tutti su Google Maps</a>
+    </div></div>
+    <div class="map-embed"><iframe id="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28000!2d16.595!3d40.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1347558e0f9b4ce7%3A0x5c9a20c88ceb79c1!2sRocca+Imperiale%2C+CS!5e0!3m2!1sit!2sit!4v1715000000000!5m2!1sit!2sit" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa locali Rocca Imperiale"></iframe></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">⚜ Rocca Imperiale Guide</div>
+  <div class="fa">A cura dell'Associazione AD MAIORA ETS APS</div>
+  <p>Guida non ufficiale ai locali del territorio · Dati Google Maps</p>
+  <div class="flinks">
+    <a href="https://www.comune.roccaimperiale.cs.it" target="_blank">Comune di Rocca Imperiale</a>
+    <a href="https://goo.gl/maps/RoccaImperiale" target="_blank">Google Maps</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="mov" id="mov" onclick="if(event.target===this)cm()">
+  <div class="mo">
+    <div class="moh" id="moh">
+      <div class="mohov" id="mohov"></div>
+      <button class="moc" onclick="cm()">✕</button>
+      <span id="moe" style="position:relative;z-index:1;font-size:5rem;"></span>
+      <div class="moh-logo" id="moh-logo" style="display:none;"></div>
+    </div>
+    <div class="mob">
+      <div class="mocat" id="mocat"></div>
+      <div class="moname" id="moname"></div>
+      <div id="morr" style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;flex-wrap:wrap;"></div>
+      <div class="modiv"></div>
+      <div id="moinf"></div>
+      <div id="mohr"></div>
+      <div id="morev"></div>
+      <div class="mocta" id="mocta"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CC={ristorante:"#C4633A",pizzeria:"#D4822A",bar:"#2E6B9E",pub:"#5A4A1A",lido:"#2E9BB5",agriturismo:"#4A8A35",pasticceria:"#9A5AAA","wine-bar":"#9A3A4A","street-food":"#2A6A4A"};
+const CL={ristorante:"🍽 Ristorante",pizzeria:"🍕 Pizzeria",bar:"☕ Bar",pub:"🍺 Pub",lido:"🍽 Ristorante",agriturismo:"🌿 Agriturismo",pasticceria:"🍦 Gelateria","wine-bar":"🍽 Ristorante","street-food":"🌮 Street Food"};
+
+const LOCALI=[
+  // ── BORGO A→Z ──
+  {id:2,zona:"borgo",name:"Ferrovie Calabro Lucane",subtitle:"Ristorante",categoria:"wine-bar",emoji:"🚂",logo:"",indirizzo:"Corso Federico II di Svevia, 30 — Rocca Imperiale CS",lat:40.1106305,lng:16.5787622,telefono:"+39 375 787 0686",rating:4.8,rating_count:85,prezzo:1,specialita:"Cucina calabro-lucana · Taglieri locali · Vini del territorio",servizi:"Vista borgo, Tavoli esterni, Serale",orari:["Lunedì: Chiuso","Martedì: Chiuso","Mercoledì: Chiuso","Giovedì: 19:30–23:30","Venerdì: 19:00–23:30","Sabato: 19:00–23:30","Domenica: 11:00–16:00"],reviews:["Una vera scoperta! Rielaborazioni di piatti tradizionali che sorprendono e fanno innamorare.","Cucina raffinata con prodotti calabresi e lucani — esplosione di sapori autentici."],place_id:"ChIJK4ovEzVVRxMRDUUwBynXM5w",visibile:true},
+  {id:3,zona:"borgo",name:"Gelateria CORAS",subtitle:"Gelateria artigianale",categoria:"pasticceria",emoji:"🍦",logo:"",indirizzo:"Corso Federico II di Svevia — Rocca Imperiale CS",lat:40.1095,lng:16.5793,telefono:"",rating:null,rating_count:null,prezzo:1,specialita:"Gelato artigianale · Gusti del territorio",servizi:"Gelato artigianale, Da asporto",orari:["Contattare per orari stagionali"],reviews:["Gelato artigianale nel cuore del borgo — gusti creativi con ingredienti locali."],place_id:"",visibile:true},
+  {id:4,zona:"borgo",name:"Il Buco Pub-Club",subtitle:"Bar nel Centro Storico",categoria:"pub",emoji:"🍺",logo:"",indirizzo:"Corso Federico II di Svevia, 110 — Rocca Imperiale CS",lat:40.1091264,lng:16.5793624,telefono:"+39 342 839 1815",rating:4.9,rating_count:14,prezzo:1,specialita:"Panini calabresi · Cocktail · Karaoke",servizi:"Aperitivo, Colazione, Karaoke, Souvenir, Limoncello tipico",orari:["Lunedì: 19:00–23:30","Martedì: 19:00–23:30","Mercoledì: 19:00–23:30","Giovedì: 19:00–23:30","Venerdì: 19:00–23:30","Sabato: 19:00–23:30","Domenica: 19:00–23:30"],reviews:["Locale nel centro storico, piccolo ma accogliente. Panini croccanti con ingredienti di qualità.","Pub autentico a conduzione familiare — serate karaoke, ottimi cocktail, accoglienza calorosa.","Vincenzo e Mario gestiscono il posto come se fosse casa loro. Cibo delizioso e abbondante."],place_id:"ChIJS5xrXvdVRxMRUJIgsAXUM_E",visibile:true},
+  {id:5,zona:"borgo",name:"Il Sesto Quarto",subtitle:"Esperienza di gusto",categoria:"ristorante",emoji:"🍽",logo:"",indirizzo:"Via Federico Svevo, 1 — Rocca Imperiale CS",lat:40.1099326,lng:16.5782089,telefono:"+39 371 477 6812",rating:4.9,rating_count:88,prezzo:2,specialita:"Cucina del territorio · Street food gourmet",servizi:"Tavoli esterni, Cucina locale, Senza glutine",orari:["Tutti i giorni: 13:00–15:00, 19:30–22:00"],reviews:["Il miglior ristorante della zona — degno di una stella Michelin! Solo prodotti freschi locali.","Cibo straordinario e molto attenti alle opzioni senza glutine."],place_id:"ChIJjas0nVZVRxMRu_hO270kZfU",visibile:true},
+  {id:6,zona:"borgo",name:"La Casa Incantata",subtitle:"Ristorante tradizionale",categoria:"ristorante",emoji:"🏠",logo:"",indirizzo:"Corso Federico II di Svevia, 62 — Rocca Imperiale CS",lat:40.10997,lng:16.5793431,telefono:"+39 327 124 6240",rating:4.8,rating_count:212,prezzo:2,specialita:"Pasta fresca · Coniglio alla cacciatora · Antipasti calabresi",servizi:"Ristorante familiare, Terrazza, Cucina tradizionale",orari:["Lunedì: Chiuso","Martedì: 12:30–15:00, 19:30–22:30","Mercoledì: 12:30–15:00, 19:30–22:30","Giovedì: 12:30–15:00, 19:30–22:30","Venerdì: 12:30–15:00, 19:30–22:30","Sabato: 12:30–15:00, 19:30–22:30","Domenica: 12:30–15:00, 19:30–22:30"],reviews:["Il miglior cibo tradizionale che abbiamo mangiato in Italia — un vero viaggio culinario.","Cibo delizioso, proprietari adorabili e musica fantastica."],place_id:"ChIJY0x1BPJVRxMR-7MI7nVJaLs",visibile:true},
+  {id:7,zona:"borgo",name:"La Casetta",subtitle:"Pizzeria ai piedi del castello",categoria:"pizzeria",emoji:"🌿",logo:"",indirizzo:"Via Trevie, 21 — Rocca Imperiale CS",lat:40.1100199,lng:16.5764384,telefono:"+39 377 392 4154",rating:4.7,rating_count:60,prezzo:1,specialita:"Pizza leggera e ben lievitata · Vista sul castello",servizi:"Giardino, Vista castello, Famiglie benvenute",orari:["Lunedì: 16:00–00:00","Martedì: 15:30–00:00","Mercoledì: 15:30–00:00","Giovedì: Chiuso","Venerdì: 15:30–00:00","Sabato: 15:30–01:00","Domenica: 15:30–01:00"],reviews:["Ottima pizza, splendida vista e bel giardino. Pizza leggerissima — persino la bambina ha finito il cornicione!","La location è pittoresca proprio sotto il castello. La pizza è davvero deliziosa."],place_id:"ChIJjYiFYANVRxMRADDShOttjU0",visibile:true},
+  {id:8,zona:"borgo",name:"Palazzo Pucci",subtitle:"Ristorante · Pizzeria · Cucina del Territorio",categoria:"ristorante",categoria2:"pizzeria",emoji:"🏛",logo:"",indirizzo:"Via Cincinnato, 14 — Rocca Imperiale CS",lat:40.110088399999995,lng:16.5792138,telefono:"+39 377 388 2208",rating:4.1,rating_count:334,prezzo:2,specialita:"Peperoni cruschi · Pizza al limone · Antipasti · Frutti di mare",servizi:"Cortile del palazzo, Atmosfera storica, Vini locali",orari:["Lunedì: 19:00–23:50","Martedì: Chiuso","Mercoledì: 19:00–00:00","Giovedì: 19:00–00:00","Venerdì: 19:00–00:00","Sabato: 12:00–00:00","Domenica: 12:00–00:00"],reviews:["I peperoni cruschi sono i migliori che abbia mai assaggiato. La pizza al limone e il limoncello imperdibili!","Una piacevole serata nel cortile del palazzo. Ottima varietà di antipasti.","Atmosfera da grotta antica molto suggestiva. Staff sorridente e accogliente."],place_id:"ChIJSXwL4wJVRxMR_Kj9s-UUZ80",visibile:true},
+  {id:9,zona:"borgo",name:"Ricria il Ristorante",subtitle:"Tartufi & alta cucina",categoria:"ristorante",emoji:"🍄",logo:"",indirizzo:"Via Cantinella, 14 — Rocca Imperiale CS",lat:40.1101933,lng:16.5824016,telefono:"+39 320 276 8339",rating:4.5,rating_count:105,prezzo:3,specialita:"Tartufi Sassone · Spaghetti all'assassina · Carbonara al tartufo",servizi:"Solo weekend, Ingredienti pregiati, Selezione vini",orari:["Lunedì: Chiuso","Martedì: Chiuso","Mercoledì: Chiuso","Giovedì: Chiuso","Venerdì: 12:00–15:00, 19:00–23:00","Sabato: 12:00–15:00, 19:00–23:00","Domenica: 12:00–15:00, 19:00–23:00"],reviews:["La carbonara al tartufo ha superato ogni aspettativa — un'esperienza d'eccellenza dall'inizio alla fine.","Ingredienti selezionati di prima qualità, cucinati e impiattati magistralmente."],place_id:"ChIJPY6cu4RVRxMRyO95h3HgB1k",visibile:true},
+  {id:10,zona:"borgo",name:"Sapori nel Borgo",subtitle:"Pizzeria con vista castello",categoria:"pizzeria",emoji:"🏰",logo:"",indirizzo:"Via Federico Svevo — Rocca Imperiale CS",lat:40.10897,lng:16.5784099,telefono:"+39 379 255 5090",rating:4.6,rating_count:116,prezzo:2,specialita:"Pizza napoletana · Cheesecake al limone locale · Vista panoramica",servizi:"Vista castello, Musica dal vivo, Servizio attento",orari:["Contattare per orari aggiornati"],reviews:["Il miglior ristorante di Rocca! La pizza Napoli era la migliore che abbia mai assaggiato.","Cibo straordinario, ottimo servizio e musica dal vivo con vista sul castello."],place_id:"ChIJXewO1-JVRxMRz-1FQCrQ1Ck",visibile:true},
+  {id:11,zona:"borgo",name:"Trattoria dei Poeti",subtitle:"Cucina autentica calabrese",categoria:"ristorante",emoji:"📜",logo:"",indirizzo:"Corso Federico II di Svevia, 88 — Rocca Imperiale CS",lat:40.1096316,lng:16.5796107,telefono:"+39 320 794 9693",rating:4.3,rating_count:414,prezzo:2,specialita:"Limone di Rocca Imperiale · Antipasti a degustazione · Pasta fatta in casa",servizi:"Atmosfera tradizionale, Menù a voce, Cucina casereccia",orari:["Lunedì: 12:00–14:00, 19:30–22:30","Martedì: Chiuso","Mercoledì: 12:00–14:00, 19:30–22:30","Giovedì: 12:00–14:00, 19:30–22:30","Venerdì: 12:00–14:00, 19:30–22:30","Sabato: 12:00–14:00, 19:30–22:30","Domenica: 12:00–14:00, 19:30–22:30"],reviews:["L'esperienza culinaria più autentica di Rocca! Silvana è una maestra — sette portate di antipasti!","Il miglior cibo autentico da quando siamo arrivati in Italia. Servizio straordinario."],place_id:"ChIJ63lY5gJVRxMRgdHCTZK1_fM",visibile:true},
+
+  // ── MARINA A→Z ──
+  {id:12,zona:"marina",name:"Agriturismo La Pagnotta",subtitle:"Cucina contadina",categoria:"agriturismo",emoji:"🫒",logo:"",indirizzo:"Contrada S.Venere, 31 — Rocca Imperiale CS",lat:40.0587654,lng:16.5987619,telefono:"+39 347 077 9346",rating:4.4,rating_count:116,prezzo:1,specialita:"Pizza nel forno a legna · Carne propria · Cucina contadina",servizi:"Carne propria, Pizza a legna, Camere",orari:["Contattare per orari stagionali"],reviews:["La cena qui è un must — tutto cucinato con amore e gusto. Prezzi eccellenti.","Primi piatti fatti in casa davvero deliziosi, bistecca a prezzi imbattibili."],place_id:"ChIJV634IzyrQBMRxG_YlU-Rfok",visibile:true},
+  {id:28,zona:"marina",name:"Arena 2021",subtitle:"Bar · Locale serale",categoria:"bar",emoji:"🎪",logo:"",indirizzo:"Via Sicilia, 28 — Rocca Imperiale Marina CS",lat:40.1029433,lng:16.6139319,telefono:"+39 329 763 4860",rating:4.6,rating_count:14,prezzo:1,specialita:"Aperitivo · Amari · Cocktail",servizi:"Aperitivo, Cocktail, Locale serale",orari:["Contattare per orari aggiornati"],reviews:["Servizio davvero cortese e accogliente. Ottima selezione di amari artigianali.","Il posto ideale per una serata piacevole — atmosfera accogliente e personale gentile."],place_id:"ChIJkVqzUZhVRxMRfsPuPctNckw",visibile:true},
+  {id:29,zona:"marina",name:"Bar Le Rose",subtitle:"Bar · Colazione · Aperitivo",categoria:"bar",emoji:"🌹",logo:"",indirizzo:"Via Giacomo Leopardi, 84 — Rocca Imperiale Marina CS",lat:40.1010475,lng:16.6103229,telefono:"",rating:4.5,rating_count:165,prezzo:1,specialita:"Cornetti · Caffè · Aperitivo",servizi:"Tavolini esterni, Colazione, Aperitivo, Parcheggio gratuito",orari:["Lunedì: 05:00–20:00","Martedì: 05:00–20:00","Mercoledì: Chiuso","Giovedì: 05:00–20:00","Venerdì: 05:00–20:00","Sabato: 05:00–20:00","Domenica: 05:00–20:00"],reviews:["Bar elegante con staff cordiale. Interno bellissimo, tavolini anche fuori. Cornetti eccellenti.","Ottimo per colazione o aperitivo. Ampio parcheggio gratuito."],place_id:"ChIJQXqFy5NURxMRSVXr9spjJS0",visibile:true},
+  {id:22,zona:"marina",name:"Caffè Centosei",subtitle:"Bar · Colazione · Aperitivo",categoria:"bar",emoji:"☕",logo:"",indirizzo:"Via Taranto, 37 — Rocca Imperiale Marina CS",lat:40.1013212,lng:16.6158864,telefono:"+39 333 934 4097",rating:4.4,rating_count:269,prezzo:1,specialita:"Cornetti · Caffè · Aperitivo · Crostate",servizi:"Tavolini esterni, Colazione, Aperitivo",orari:["Tutti i giorni: 05:00–21:00"],reviews:["Ottima colazione con grande varietà di cornetti. Staff gentile. Caffè eccellente.","Servizio cortese. Brioches buone e selezione di qualità."],place_id:"ChIJJQYkapBURxMReBUgKr5u6J4",visibile:true},
+  {id:13,zona:"marina",name:"Copacabana Beach Club",subtitle:"Ristorante sul mare · Stabilimento",categoria:"lido",emoji:"🌴",logo:"",indirizzo:"Contrada Montemilone, Lungomare — Rocca Imperiale CS",lat:40.09215,lng:16.614912,telefono:"+39 329 366 7561",rating:4.3,rating_count:340,prezzo:2,specialita:"Ristorante · Pizzeria serale · Aperitivo",servizi:"Ombrelloni, Ristorante, Pizzeria, Bar, Aperitivo",orari:["Tutti i giorni: 08:00–00:00"],reviews:["Loredana è sempre eccellente. Consigliato sia per un aperitivo che per la giornata al mare.","Posto pulito e bello, ideale per tutta la famiglia."],place_id:"ChIJRcf7jKZVRxMRvBZfLbybgMs",visibile:true},
+  {id:32,zona:"marina",name:"Essential",subtitle:"Gelateria artigianale",categoria:"pasticceria",emoji:"🍨",logo:"",indirizzo:"Via Mare, 76 — Rocca Imperiale Marina CS",lat:40.1007363,lng:16.6113352,telefono:"+39 380 217 8058",rating:5.0,rating_count:1,prezzo:1,specialita:"Gelato artigianale · Colazione",servizi:"Gelato artigianale, Colazione, Da asporto",orari:["Lunedì: 06:30–13:00, 15:30–21:00","Martedì: Chiuso","Mercoledì: 06:30–13:00, 15:30–21:00","Giovedì: 06:30–13:00, 15:30–21:00","Venerdì: 06:30–13:00, 15:30–21:00","Sabato: 06:30–13:00, 15:30–21:00","Domenica: 06:30–13:00, 15:30–21:00"],reviews:["Gelateria artigianale sulla Via Mare — gelato di qualità nel cuore della marina."],place_id:"ChIJuw0ITsdVRxMRvr5RmWjRkug",visibile:true},
+  {id:23,zona:"marina",name:"Experience Café",subtitle:"Cocktail Bar · Cucina americana",categoria:"bar",emoji:"🍹",logo:"",indirizzo:"Via Mare, 43/A — Rocca Imperiale Marina CS",lat:40.1004175,lng:16.6113092,telefono:"+39 329 085 5997",rating:4.6,rating_count:690,prezzo:2,specialita:"Birre artigianali locali · Cocktail · Burger",servizi:"Cocktail bar, Birre locali, Cucina americana, Atmosfera serale",orari:["Lunedì: 09:00–17:00","Martedì: Chiuso","Mercoledì: 09:00–17:00","Giovedì: 09:00–17:00","Venerdì: 18:00–02:00","Sabato: 18:00–02:00","Domenica: 18:00–02:00"],reviews:["Ottima selezione di birre e spirits locali, cibo buono. Ambiente accogliente.","Grande atmosfera, staff cordiale. Drink e cibo ottimi — posto perfetto per rilassarsi."],place_id:"ChIJl-XO15NURxMRlFLL_QFsuVI",visibile:true},
+  {id:14,zona:"marina",name:"Frontemare Beach",subtitle:"Ristorante sul lungomare",categoria:"bar",emoji:"🌊",logo:"",indirizzo:"Via Lungomare — Rocca Imperiale Marina CS",lat:40.0957456,lng:16.6179663,telefono:"+39 348 437 7570",rating:4.3,rating_count:46,prezzo:1,specialita:"Fritto di pesce · Primi del giorno · Spritz al limoncello",servizi:"Vista mare, Colazione, Pranzo, Cena, Staff bilingue",orari:["Aperto tutti i giorni"],reviews:["Posto eccellente per pranzo sul mare. Fritto di pesce perfetto.","Prezzi buoni e personale super amichevole."],place_id:"ChIJs3Jf7SpVRxMRofYeGnkcpuE",visibile:true},
+  {id:27,zona:"marina",name:"Fuori Tempo Restaurant",subtitle:"Ristorante · Cucina calabrese",categoria:"ristorante",emoji:"⏱",logo:"",indirizzo:"Via Taranto, 32 — Rocca Imperiale Marina CS",lat:40.1033204,lng:16.6179738,telefono:"+39 388 462 6757",rating:4.2,rating_count:212,prezzo:2,specialita:"Cucina calabrese · Specialità locali · Tavolini all'aperto",servizi:"Cucina locale, Terrazza, Familiare",orari:["Lunedì: 13:00–14:30, 19:30–23:00","Martedì: 19:30–23:00","Mercoledì: 13:00–14:30, 19:30–23:00","Giovedì: 13:00–14:30, 19:30–23:00","Venerdì: 13:00–14:30, 19:30–23:00","Sabato: 13:00–14:30, 19:30–23:00","Domenica: 13:00–14:30, 19:30–23:00"],reviews:["Il miglior cibo! Altamente consigliato — cucina locale autentica a conduzione familiare.","Tutto delizioso, cameriere gentilissimo — ci torneremo sicuramente.","Ottimo servizio con il sorriso. Cibo buono a prezzi onesti."],place_id:"ChIJkwbLW4VURxMR7csbjtWisxE",visibile:true},
+  {id:15,zona:"marina",name:"Il Coccodrillo",subtitle:"Pizzeria · Cocktail Bar",categoria:"pizzeria",emoji:"🐊",logo:"",indirizzo:"Via Cutura, 14 — Rocca Imperiale Marina CS",lat:40.0997256,lng:16.6138474,telefono:"+39 328 424 7974",rating:4.6,rating_count:308,prezzo:2,specialita:"Pizza burrata · Burger · Opzione vegan",servizi:"Pizzeria, Cocktail bar, Menù vegan, Delivery",orari:["Tutti i giorni: 19:00–23:00"],reviews:["La pizza con burrata era la migliore della mia vita. Staff meravigliosamente cordiale.","Pizza personalizzata fuori menù — la migliore che abbiamo mai mangiato."],place_id:"ChIJc-GDstlVRxMR57WsYoJb-Gg",visibile:true},
+  {id:16,zona:"marina",name:"Imperial Beach",subtitle:"Ristorante sul mare · Stabilimento",categoria:"lido",emoji:"🏖",logo:"",indirizzo:"Via Lido — Rocca Imperiale Marina CS",lat:40.0940635,lng:16.6168271,telefono:"",rating:3.0,rating_count:37,prezzo:2,specialita:"Ristorante · Bar · Spiaggia attrezzata",servizi:"Ombrelloni, Lettini, Bar, Bagnino, Playground",orari:["Stagionale — giugno/settembre"],reviews:["Acqua cristallina, mai affollata. Pulita con musica e snack bar accogliente.","Ben attrezzato — bar, spogliatoi, docce, parco giochi e pallavolo."],place_id:"ChIJbSH4pfJVRxMRUmVOhTzrIh0",visibile:true},
+  {id:30,zona:"marina",name:"Konnubio",subtitle:"Ristorante · Pizzeria",categoria:"ristorante",categoria2:"pizzeria",emoji:"🍋",logo:"",indirizzo:"Via Giuseppe Fiore, 2 — Rocca Imperiale Marina CS",lat:40.1023666,lng:16.6070992,telefono:"+39 0981 933195",rating:4.3,rating_count:252,prezzo:2,specialita:"Pizza Torre al limone · Pesce fresco · Pasta artigianale",servizi:"Ristorante, Pizzeria, Cucina di mare, Tavolini",orari:["Lunedì: 12:00–14:30, 19:30–23:30","Martedì: 12:00–14:30, 19:30–23:30","Mercoledì: Chiuso","Giovedì: 12:00–14:30, 19:30–23:30","Venerdì: 12:00–14:30, 19:30–23:30","Sabato: 12:00–14:30, 19:30–23:30","Domenica: 12:30–14:30, 19:30–23:30"],reviews:["La mia pizzeria preferita! Cibo delizioso, sempre perfettamente cucinato. La crostata al limone è unica!","Pasta eccezionale — la migliore in due settimane di viaggio in Italia.","La pizza Torre con crema di melanzane, mozzarella, mandorle e scorza di limone è indimenticabile."],place_id:"ChIJYymbfO1URxMRnoTHQRm5qYA",visibile:true},
+  {id:25,zona:"marina",name:"La Baia",subtitle:"Ristorante · Pizzeria sul lungomare",categoria:"ristorante",emoji:"⚓",logo:"",indirizzo:"Via Lungomare, 4 — Rocca Imperiale Marina CS",lat:40.0967999,lng:16.618464,telefono:"+39 0981 190 0096",rating:3.4,rating_count:387,prezzo:2,specialita:"Pesce · Pizza · Cucina calabrese",servizi:"Vista mare, Pranzo, Cena, Terrazza",orari:["Tutti i giorni: 08:00–00:00"],reviews:["Ottimi primi piatti e vino locale. Bella brezza marina sul terrazzo.","Ottimo servizio e cibo fresco e delizioso."],place_id:"ChIJXwkcwZdURxMRX6k8PPgMLFE",visibile:true},
+  {id:26,zona:"marina",name:"La Pagoda",subtitle:"Ristorante · Stabilimento balneare",categoria:"lido",emoji:"🏯",logo:"",indirizzo:"Via Lungomare — Rocca Imperiale Marina CS",lat:40.0977921,lng:16.6196856,telefono:"+39 0981 198 7060",rating:3.9,rating_count:547,prezzo:2,specialita:"Ristorante · Pizzeria · Bar sul mare",servizi:"Ombrelloni, Bar, Ristorante, Pizzeria",orari:["Stagionale — giugno/settembre"],reviews:["Lido con ristorante e pizzeria direttamente sul mare."],place_id:"ChIJNdKsL5pURxMR_YXOoPMOykE",visibile:true},
+  {id:17,zona:"marina",name:"L'Impero",subtitle:"Ristorante · Pizzeria",categoria:"pizzeria",emoji:"🍕",logo:"",indirizzo:"Via Taranto, 17 — Rocca Imperiale Marina CS",lat:40.1002783,lng:16.6152227,telefono:"+39 377 335 1830",rating:4.5,rating_count:733,prezzo:2,specialita:"Pizza · Fritto misto · Cucina di mare",servizi:"Solo serale, Marina, Delivery",orari:["Tutti i giorni: 19:00–00:00"],reviews:["Ottimo cibo — il fritto è eccellente, la pizza è buona.","Le migliori pizze della zona, servizio cordiale."],place_id:"ChIJ9-vx9pBURxMR8g_FbQEBXc0",visibile:true},
+  {id:31,zona:"marina",name:"L'Insonnia Cafè",subtitle:"Bar · Colazione · Cocktail",categoria:"bar",emoji:"🌙",logo:"",indirizzo:"Piazza XXIII Gennaio — Rocca Imperiale Marina CS",lat:40.0983714,lng:16.6138295,telefono:"+39 328 387 4907",rating:4.7,rating_count:42,prezzo:1,specialita:"Caffè · Cocktail · Aperitivo serale",servizi:"Bar centrale, Colazione, Aperitivo, Serale",orari:["Lunedì: Chiuso","Martedì–Domenica: 06:00–13:00, 17:00–01:00"],reviews:["Bar accogliente, pulito e ben fornito nel centro della piazza. Un'esperienza da ripetere.","Ottima colazione ed eccellente caffè. Locale molto gradevole per aperitivo."],place_id:"ChIJH9SOgFtVRxMRiTWkGCZhN_I",visibile:true},
+  {id:18,zona:"marina",name:"Pasticceria Lillo",subtitle:"Pasticceria · Gelateria",categoria:"pasticceria",emoji:"🍦",logo:"",indirizzo:"Via Domenico Toscani, 5 — Rocca Imperiale Marina CS",lat:40.0988015,lng:16.6125509,telefono:"+39 0981 933733",rating:4.8,rating_count:132,prezzo:1,specialita:"Gelato artigianale · Dolci calabresi · Crema al limone",servizi:"Gelato, Dolci freschi, Da asporto",orari:["Lunedì: Chiuso","Martedì–Sabato: 07:30–13:00, 16:00–20:00","Domenica: 07:30–13:00, 16:00–19:00"],reviews:["Il miglior gelato che abbia mai mangiato! La crema al limone è eccezionale.","Sempre freschi e buonissimi — il gelato è superiore agli altri della zona."],place_id:"ChIJkxnUSJFURxMRmIYIhalGUc0",visibile:true},
+  {id:19,zona:"marina",name:"Pizzeria Élite",subtitle:"Forno a gas · Marina",categoria:"pizzeria",emoji:"🔥",logo:"",indirizzo:"Via Brodolini, 1 — Rocca Imperiale Marina CS",lat:40.09848,lng:16.6152992,telefono:"+39 0981 235190",rating:4.6,rating_count:47,prezzo:1,specialita:"Pizza chiusa a strati · Forno a pietra · Impasto leggero",servizi:"Forno a pietra, Marina, Staff accogliente",orari:["Lunedì: 19:00–23:00","Martedì: 19:00–23:00","Mercoledì: Chiuso","Giovedì: 19:00–23:00","Venerdì: 19:00–23:00","Sabato: 19:00–23:30","Domenica: Chiuso"],reviews:["Pasquale è un vero artista della pizza! Impasto leggero e facilmente digeribile.","Servizio attento, pizza deliziosa. Caldamente consigliato!"],place_id:"ChIJJd2N9i9VRxMR7813B8MBanc",visibile:true},
+  {id:20,zona:"marina",name:"Ristorante I Due Scogli",subtitle:"Pesce fresco sul mare",categoria:"ristorante",emoji:"🐟",logo:"",indirizzo:"Contrada S.Venere, 21 — Rocca Imperiale CS",lat:40.0616297,lng:16.6019379,telefono:"+39 0981 935234",rating:4.6,rating_count:2036,prezzo:2,specialita:"Antipasti di mare · Pesce fresco del giorno · Vista panoramica",servizi:"Vista mare, Pesce fresco, Opzione vegan, Prenotazione consigliata",orari:["Lunedì: Chiuso","Martedì: 10:00–15:00, 18:00–22:30","Mercoledì: 10:00–22:30","Giovedì: 10:00–15:00, 17:00–22:30","Venerdì: 10:00–15:00, 17:00–22:30","Sabato: 10:00–15:00, 17:00–22:30","Domenica: 10:00–15:00"],reviews:["Una delle migliori esperienze di pesce della zona! Pesce freschissimo, vista bellissima.","Siamo tornati una seconda volta durante lo stesso soggiorno — imperdibile."],place_id:"ChIJnXlXGjmrQBMRVO09mPs_QKI",visibile:true},
+  {id:21,zona:"marina",name:"Villhour B&B Ristorante",subtitle:"Ristorante · B&B · Banchetti",categoria:"ristorante",emoji:"🌅",logo:"",indirizzo:"Contrada Montemilone — Rocca Imperiale CS",lat:40.0869646,lng:16.6045901,telefono:"+39 328 865 7669",rating:4.5,rating_count:224,prezzo:2,specialita:"Pesce fresco · Vista panoramica sul mare · Banchetti e cerimonie",servizi:"B&B, Vista mare, Banchetti, Camino, Cucina di pesce",orari:["Aperto tutti i giorni H24"],reviews:["Carlo e Chiara ci hanno accolto come una famiglia. Pesce freschissimo con vista sul mare.","Cibo eccellente accompagnato da una vista incredibile. Ricordi per sempre."],place_id:"ChIJA-ktimV9PxMRseD_vcDhSmk",visibile:true}
+];
+// Logos storage (loaded separately via admin)
+let LOGOS = {};
+try { const s = localStorage.getItem('ri_logos_guide'); if(s) LOGOS = JSON.parse(s); } catch(e){}
+
+function pr(p){let s='';for(let i=1;i<=3;i++)s+='<span class="'+(i<=p?'':'dim')+'">€</span>';return'<span class="price">'+s+'</span>';}
+function st(r){return'★'.repeat(Math.floor(r))+(r%1>=.5?'½':'')+'☆'.repeat(5-Math.floor(r)-(r%1>=.5?1:0));}
+function mu(l){return l.lat&&l.lng?'https://www.google.com/maps/search/?api=1&query='+l.lat+','+l.lng+(l.place_id?'&query_place_id='+l.place_id:''):'https://www.google.com/maps/search/'+encodeURIComponent(l.name+' '+l.indirizzo);}
+function tel(t){return'tel:'+t.replace(/\s/g,'');}
+
+let activeCat='', searchQ='';
+
+function getFiltered(){
+  return LOCALI.filter(l=>{
+    if(!l.visibile) return false;
+    const catOk=!activeCat||l.categoria===activeCat||l.categoria2===activeCat;
+    const q=searchQ.toLowerCase();
+    const qOk=!q||l.name.toLowerCase().includes(q)||(l.indirizzo||'').toLowerCase().includes(q)||(l.specialita||'').toLowerCase().includes(q);
+    return catOk&&qOk;
+  });
+}
+
+function renderAll(){
+  const f=getFiltered();
+  const borgo=f.filter(l=>l.zona==='borgo');
+  const marina=f.filter(l=>l.zona==='marina');
+  document.getElementById('stat-borgo').textContent=LOCALI.filter(l=>l.zona==='borgo'&&l.visibile).length;
+  document.getElementById('stat-marina').textContent=LOCALI.filter(l=>l.zona==='marina'&&l.visibile).length;
+  document.getElementById('cnt-borgo').textContent=borgo.length+' locali';
+  document.getElementById('cnt-marina').textContent=marina.length+' locali';
+  renderGrid('grid-borgo',borgo);
+  renderGrid('grid-marina',marina);
+  buildMapPins(f);
+}
+
+function renderGrid(id,list){
+  const g=document.getElementById(id);g.innerHTML='';
+  if(!list.length){g.innerHTML='<div class="no-res">Nessun locale con i filtri selezionati.</div>';return;}
+  list.forEach((l,i)=>{
+    const col=CC[l.categoria]||'#888';
+    const catLbl=CL[l.categoria]||l.categoria;
+    const catLbl2=l.categoria2?CL[l.categoria2]||l.categoria2:'';
+    const logo=LOGOS[l.id]||l.logo||'';
+    const card=document.createElement('div');
+    card.className='card';card.style.animationDelay=i*.04+'s';
+    const headerInner=logo
+      ?`<div class="ch-logo"><img src="${logo}" alt="${l.name} logo"></div>`
+      :`<span class="ch-emoji">${l.emoji||'📍'}</span>`;
+    card.innerHTML=`<div class="ch">
+      <div class="cho" style="background:linear-gradient(135deg,${col}cc,${col}88)"></div>
+      ${headerInner}
+      <div class="cbadge">${catLbl}${catLbl2?` · ${catLbl2}`:''}</div>
+      ${l.rating?`<div class="crating">★ ${l.rating}</div>`:''}
+    </div>
+    <div class="cb">
+      <div class="cn">${l.name}</div>
+      <div class="ca">📍 ${l.indirizzo}</div>
+      ${l.telefono?`<a class="cph" href="${tel(l.telefono)}" onclick="event.stopPropagation()">📞 ${l.telefono}</a>`:''}
+      <div>${l.specialita?`<span class="ctag">🍴 ${l.specialita.split('·')[0].trim()}</span>`:''} ${l.prezzo?pr(l.prezzo):''}</div>
+      ${l.rating_count?`<div class="crc">★ ${l.rating} · ${Number(l.rating_count).toLocaleString('it-IT')} recensioni</div>`:''}
+      <div class="cacts">
+        <a class="btnm" href="${mu(l)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Google Maps</a>
+        <button class="btnd" onclick="openModal(${l.id})">Dettagli ›</button>
+      </div>
+    </div>`;
+    g.appendChild(card);
+  });
+}
+
+function buildMapPins(list){
+  const bar=document.getElementById('map-pins-bar');
+  const existing=bar.querySelectorAll('.map-pin:not(.map-pin-all)');
+  existing.forEach(e=>e.remove());
+  list.filter(l=>l.lat&&l.lng).forEach(l=>{
+    const a=document.createElement('a');
+    a.href=mu(l);a.target='_blank';a.rel='noopener';a.className='map-pin';
+    a.innerHTML=`${l.emoji||'📍'} ${l.name}`;
+    bar.appendChild(a);
+  });
+}
+
+function openModal(id){
+  const l=LOCALI.find(x=>x.id===id);if(!l)return;
+  const col=CC[l.categoria]||'#888';
+  const catLbl=CL[l.categoria]||l.categoria;
+  const logo=LOGOS[l.id]||l.logo||'';
+
+  document.getElementById('moe').textContent=logo?'':l.emoji||'📍';
+  document.getElementById('moe').style.display=logo?'none':'block';
+  const ml=document.getElementById('moh-logo');
+  if(logo){ml.style.display='flex';ml.innerHTML=`<img src="${logo}" alt="${l.name}">`;}
+  else{ml.style.display='none';}
+  document.getElementById('mohov').style.background=`linear-gradient(135deg,${col}dd,${col}99)`;
+  document.getElementById('mocat').textContent=catLbl+(l.categoria2?` · ${CL[l.categoria2]||l.categoria2}`:'');
+  document.getElementById('moname').textContent=l.name+(l.subtitle?` — ${l.subtitle.replace(/&amp;/g,'&')}`:'');
+
+  const rr=document.getElementById('morr');
+  rr.innerHTML=l.rating?`<span class="stars">${st(l.rating)}</span><span style="font-size:.85rem;color:var(--textm)"><strong>${l.rating}</strong> (${Number(l.rating_count||0).toLocaleString('it-IT')} rec.)</span>${l.prezzo?`<span style="margin-left:auto">${pr(l.prezzo)}</span>`:''}`:'' ;
+
+  const rows=[['📍 Indirizzo',l.indirizzo],l.telefono?['📞 Telefono',`<a href="${tel(l.telefono)}">${l.telefono}</a>`]:null,l.specialita?['🍴 Specialità',l.specialita]:null,l.servizi?['✅ Servizi',l.servizi]:null].filter(Boolean);
+  document.getElementById('moinf').innerHTML=rows.map(([lb,v])=>`<span class="molbl">${lb}</span><div class="moval">${v}</div>`).join('');
+
+  const orari=Array.isArray(l.orari)?l.orari:[l.orari||''];
+  document.getElementById('mohr').innerHTML=orari[0]?`<span class="molbl" style="margin-top:.3rem">⏰ Orari</span><div style="margin-bottom:.7rem">${orari.map(o=>{const p=o.split(':');return`<div class="mora"><span class="mora-d">${p[0]}</span><span class="mora-t">${p.slice(1).join(':').trim()}</span></div>`;}).join('')}</div>`:'';
+
+  const revs=Array.isArray(l.reviews)?l.reviews:[l.reviews||''];
+  document.getElementById('morev').innerHTML=revs.filter(r=>r).length?`<span class="molbl" style="margin-top:.3rem">💬 Recensioni</span>${revs.filter(r=>r).map(r=>`<div class="morev">"${r}"</div>`).join('')}`:'';
+
+  document.getElementById('mocta').innerHTML=`<a class="btnp" href="${mu(l)}" target="_blank" rel="noopener">📍 Apri in Google Maps</a>${l.telefono?`<a class="btns" href="${tel(l.telefono)}">📞 Chiama ora</a>`:''}`;
+
+  document.getElementById('mov').classList.add('open');document.body.style.overflow='hidden';
+}
+function cm(){document.getElementById('mov').classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.fbtn').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCat=b.dataset.cat;renderAll();};});
+document.getElementById('search-input').addEventListener('input',e=>{searchQ=e.target.value;renderAll();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cm();});
+renderAll();
+</script>
+</body>
+</html>
